@@ -24,4 +24,5 @@ No build tools or dependencies are required. Open `index.html` in a web browser 
 
 ## Live demo
 
-[Open the live demo](YOUR_LIVE_DEMO_URL_HERE)
+[Open the live demo](https://azeelcodes.github.io/todo-app/)
+
