@@ -1,0 +1,78 @@
+/* A calm, simple layout that works on small screens too. */
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #202b26;
+  background: #f4f6f1;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 72px 20px 48px;
+  background: radial-gradient(ellipse at 50% 0%, #e4eee3 0, #f4f6f1 52%);
+}
+
+.app { width: min(100%, 620px); margin: 0 auto; }
+.app-header { margin-bottom: 32px; }
+.eyebrow { margin: 0 0 12px; color: #66826d; font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(2.35rem, 8vw, 3.4rem); font-weight: 720; letter-spacing: -.065em; line-height: 1.05; }
+h1 span { color: #6e9b73; }
+.subtitle { margin: 13px 0 0; color: #78827b; font-size: 1rem; }
+
+.todo-card {
+  padding: 28px;
+  border: 1px solid #e8ece6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px #3143320d, 0 2px 8px #31433208;
+}
+.task-form { display: flex; gap: 10px; }
+.task-form input {
+  width: 100%; min-width: 0; padding: 14px 15px;
+  border: 1px solid #e4e9e2; border-radius: 10px;
+  outline: none; background: #fbfcfa; color: inherit; font: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+.task-form input::placeholder { color: #a3aaa4; }
+.task-form input:focus { border-color: #83a888; box-shadow: 0 0 0 3px #83a88825; }
+.add-button {
+  flex: 0 0 auto; padding: 0 17px; border: 0; border-radius: 10px;
+  background: #527c5b; color: #fff; font: inherit; font-size: .9rem; font-weight: 650;
+  cursor: pointer; transition: background .15s, transform .15s;
+}
+.add-button:hover { background: #416849; }
+.add-button:active { transform: translateY(1px); }
+.add-button span { margin-right: 5px; font-size: 1.15rem; vertical-align: -1px; }
+.list-heading { display: flex; align-items: center; justify-content: space-between; margin: 30px 1px 12px; }
+.list-heading h2 { margin: 0; font-size: .94rem; font-weight: 700; }
+.task-count { color: #8b938c; font-size: .8rem; }
+.task-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.task-item { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 12px; border: 1px solid #edf0eb; border-radius: 10px; }
+.task-toggle {
+  display: grid; flex: 0 0 22px; place-items: center; width: 22px; height: 22px;
+  padding: 0; border: 1.5px solid #cbd4cb; border-radius: 50%; background: white;
+  color: white; cursor: pointer;
+}
+.task-toggle:hover { border-color: #6e9b73; }
+.task-item.done .task-toggle { border-color: #6e9b73; background: #6e9b73; }
+.task-toggle span { font-size: 13px; line-height: 1; }
+.task-text { flex: 1; overflow-wrap: anywhere; font-size: .94rem; }
+.task-item.done .task-text { color: #a0a7a0; text-decoration: line-through; }
+.delete-button { padding: 7px 9px; border: 0; border-radius: 7px; background: transparent; color: #9aa19a; font: inherit; font-size: .78rem; cursor: pointer; }
+.delete-button:hover { background: #fff0ed; color: #b95042; }
+.empty-message { margin: 0; padding: 23px 12px 18px; color: #929b93; text-align: center; font-size: .88rem; }
+.footer-note { margin: 17px 0; color: #98a098; text-align: center; font-size: .78rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 480px) {
+  body { padding: 48px 16px 32px; }
+  .todo-card { padding: 20px 16px; }
+  .task-form { gap: 7px; }
+  .task-form input { padding: 13px 11px; font-size: .92rem; }
+  .add-button { padding: 0 12px; font-size: .84rem; }
+}

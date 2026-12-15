@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To‑Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">A little more focus</p>
+      <h1>My to-do list<span>.</span></h1>
+      <p class="subtitle">Make space for what matters today.</p>
+    </header>
+
+    <section class="todo-card" aria-label="To-do list">
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Add a task</label>
+        <input id="task-input" type="text" placeholder="What needs doing?" maxlength="120" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+      </form>
+
+      <div class="list-heading">
+        <h2>Tasks</h2>
+        <span id="task-count" class="task-count">0 tasks</span>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-message" class="empty-message">Your list is clear. Add a task to get started.</p>
+    </section>
+    <p class="footer-note">Your tasks are saved on this device.</p>
+  </main>
+</body>
+</html>
